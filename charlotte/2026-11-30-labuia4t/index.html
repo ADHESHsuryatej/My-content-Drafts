@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AWS services fit an event-driven architecture?</title>
+</head>
+<body>
+<article>
+<h1>Which AWS services fit an event-driven architecture?</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/charlotte/2026-11-30-labuia4t/cover.jpg" alt="A paper-cut sun-like event source splits into four lanes: one sorts envelopes to a gear, bell and chat bubble, one loops back on itself, one fans a single envelope into five, and one lines envelopes up in a queue before a box." /></p>
+<p>EventBridge, Kafka, SNS, and SQS each solve a different piece of an AWS event-driven architecture. Pick EventBridge for routing, Kafka for replayable streams, SNS for fan-out, and SQS for durable queues.</p>
+<p>Choosing the wrong primitive forces you to rebuild retry logic, ordering guarantees, or schema governance later. This post maps each service to the pattern it was built for so you can compose a system that survives traffic spikes and schema changes. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<p>Event-driven architectures decouple services so they can scale and evolve independently. The right primitive determines whether you spend time on business logic or on retry logic, ordering guarantees, and schema governance. Picking a service that matches your pattern avoids rewriting retry logic or ordering guarantees later.</p>
+<h2>Amazon EventBridge</h2>
+<p><a href="https://aws.amazon.com/eventbridge/">Amazon EventBridge</a></p>
+<p>EventBridge is the default router for AWS service events and custom SaaS integrations. It ingests management events from over 250 AWS services for free and routes custom or partner events to targets such as Lambda, Step Functions, or API destinations without you managing a broker.</p>
+<p><strong>Pros:</strong> Native AWS event ingestion with no operational overhead; schema registry and discovery included at no extra cost.</p>
+<p><strong>Cons:</strong> Per-bus ingestion quota of 500,000 events per second cannot be raised; 64 KB chunk billing makes large payloads expensive.</p>
+<p><strong>Pricing:</strong> ¥6.75 per million custom events ingested, ¥6.75 per million events delivered to another event bus, free delivery to same-account services. For more info, visit their <a href="https://aws.amazon.com/eventbridge/pricing/">pricing page</a>.</p>
+<h2>Apache Kafka</h2>
+<p><a href="https://kafka.apache.org/">Apache Kafka</a></p>
+<p>Kafka provides a replayable commit log that powers event sourcing, cross-region replication, and multi-tenant clusters with per-tenant quotas. You control retention, partitioning, and exactly-once semantics, which makes it the backbone for systems that need to reprocess history or share streams across teams.</p>
+<p><strong>Pros:</strong> Infinite replay and time-travel debugging; client quotas isolate noisy tenants; runs anywhere from laptops to multi-region clusters.</p>
+<p><strong>Cons:</strong> Operational burden of brokers, ZooKeeper or KRaft, and capacity planning falls on you; no managed schema registry in the open-source distribution.</p>
+<p><strong>Pricing:</strong> Free to download and run; infrastructure and engineering time are the real costs.</p>
+<h2>Amazon SNS</h2>
+<p><a href="https://aws.amazon.com/sns/">Amazon SNS</a></p>
+<p>SNS standard and FIFO topics deliver high-throughput fan-out to Lambda, SQS, HTTPS endpoints, and mobile push. Standard topics offer at-least-once delivery with massive scale; FIFO topics add strict ordering and deduplication per message group.</p>
+<p><strong>Pros:</strong> Near-infinite fan-out with no provisioned throughput; FIFO ordering per message group; direct Lambda and SQS integration with no polling.</p>
+<p><strong>Cons:</strong> No replay capability once a message is delivered; payloads over 256 KB require the Extended Client Library and S3; FIFO throughput capped at 3,000 messages per second per topic.</p>
+<p><strong>Pricing:</strong> Standard requests per million, deliveries $0.01 per million for SQS/Lambda, per million for HTTPS; FIFO publish per million plus per GB payload. For more info, visit their <a href="https://aws.amazon.com/sns/pricing/">pricing page</a>.</p>
+<h2>Amazon SQS</h2>
+<p><a href="https://aws.amazon.com/sqs/">Amazon SQS</a></p>
+<p>SQS standard and FIFO queues act as durable buffers with built-in dead-letter queues, visibility timeouts, and long polling. Standard queues give best-effort ordering and nearly unlimited throughput; FIFO queues guarantee exactly-once processing and first-in-first-out delivery per message group.</p>
+<p><strong>Pros:</strong> Managed durability with automatic retries and DLQs; 1 million free requests per month; FIFO deduplication IDs simplify idempotency.</p>
+<p><strong>Cons:</strong> No native fan-out (pair with SNS for that); maximum 120,000 in-flight messages per FIFO queue; 256 KB payload limit without S3 extension.</p>
+<p><strong>Pricing:</strong> Standard requests per million after free tier; FIFO requests per million. For more info, visit their <a href="https://aws.amazon.com/sqs/pricing/">pricing page</a>.</p>
+<h2>Amazon MSK</h2>
+<p><a href="https://aws.amazon.com/msk/">Amazon MSK</a></p>
+<p>MSK removes broker operations while keeping Kafka semantics, tooling, and client compatibility. It offers provisioned and serverless clusters, multi-AZ replication, and IAM authentication so you can migrate existing Kafka workloads without code changes.</p>
+<p><strong>Pros:</strong> Fully managed control plane with Apache Kafka API compatibility; Express brokers cut cross-AZ data transfer costs by 50%; integrates with AWS PrivateLink and IAM.</p>
+<p><strong>Cons:</strong> Broker storage and instance hours add up quickly; quota increases for brokers per cluster require support tickets; serverless cold starts can add latency.</p>
+<p><strong>Pricing:</strong> Broker instances billed per second, storage per GB-month, data in per GB; serverless charges per cluster-hour and partition-hour. For more info, visit their <a href="https://aws.amazon.com/msk/pricing/">pricing page</a>.</p>
+<h2>Confluent Cloud</h2>
+<p><a href="https://www.confluent.io/">Confluent Cloud</a> delivers a fully managed Kafka experience with a built-in schema registry, 80+ managed connectors, and multi-cloud support across AWS, Azure, and GCP. Its Elastic CKU model autoscales clusters instantly, and the Freight tier targets high-volume logging with relaxed latency.</p>
+<p><strong>Pros:</strong> Schema registry and connectors included; multi-cloud with consistent tooling; autoscaling eCKUs remove capacity planning; 99.99% uptime SLA on Standard tier.</p>
+<p><strong>Cons:</strong> Premium over raw MSK; Enterprise private networking limited to 10 eCKU on AWS PrivateLink; Freight tier not suitable for low-latency needs.</p>
+<p><strong>Pricing:</strong> Basic tier first eCKU free then $0.14/eCKU-hour, $0.05/GB ingress/egress, $0.08/GB-month storage; Standard starts ~$385/month; Enterprise ~$895/month. For more info, visit their <a href="https://www.confluent.io/pricing/">pricing page</a>.</p>
+<p>The trade-off is operational ownership versus semantic richness: EventBridge and SNS/SQS give you managed primitives with fixed semantics, while Kafka (self-managed, MSK, or Confluent) gives you a replayable log you operate or pay a premium to offload.</p>
+</article>
+</body>
+</html>
