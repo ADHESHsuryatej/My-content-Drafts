@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuprSend vs Knock vs Courier vs Novu: Embeddable Preference Centers Compared</title>
+</head>
+<body>
+<article>
+<h1>SuprSend vs Knock vs Courier vs Novu: Embeddable Preference Centers Compared</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-11-30-rzurimk5/cover.jpg" alt="Four clay-style notification settings panels on pedestals side by side, each with bell, envelope and chat icons next to violet and mint on/off toggles." /></p>
+<p>SuprSend, Knock, Courier and Novu each ship a drop-in preference center you can embed in your app. SuprSend and Courier lead on no-code theming; Knock wins on multi-tenant inheritance; Novu is the only open-source option. The right pick depends on whether you need per-tenant branding, open-source control or the fastest theming workflow.</p>
+<p>A preference center is where users decide which channels they want for each notification category, how often they receive digests and when quiet hours apply. Get it wrong and users turn off everything or churn; get it right and you keep engagement high without spamming. The four tools solve the same problem but expose very different knobs for branding, tenancy and developer control. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>The question that decides it</h2>
+<p>How many layers of branding and permission inheritance your product needs. If you serve a single tenant, any of the four works. If you resell your app to customers who each need their own logo, colour palette and mandatory channels, the decision narrows to SuprSend or Knock. If you must own the code and host it yourself, Novu is the only choice.</p>
+<h2>SuprSend</h2>
+<p><a href="https://www.suprsend.com">SuprSend</a>'s preference center is a React component (also headless) that renders a category–channel matrix, digest frequency selectors and quiet-hours pickers in the user's timezone. It resolves precedence as user &gt; tenant admin &gt; category default, so a B2B customer can lock "security alerts" to email and push while still letting their end users opt out of marketing SMS. Theming is done in the dashboard with a live preview; no code changes required. The component also powers the in-app inbox tabs (unread, archive, all) and toasts. Batching, digest and the preference centre itself are gated on the Business plan ($250/mo billed annually); multi-tenancy with sub-tenant inheritance is Enterprise or a paid add-on. For more info, visit their <a href="https://www.suprsend.com/pricing">pricing page</a>.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-11-30-rzurimk5/section-2.jpg" alt="A charcoal phone floating above two stacked layers shows a grid of notification toggles where the shield row is padlocked on, other rows are switched on or off, and a moon button sits below for quiet hours." /></p>
+<p><strong>Pros:</strong> per-tenant theming and inheritance without code; quiet hours and digest controls built in; headless option for custom UI.</p>
+<p><strong>Cons:</strong> Business plan required for preferences and digest; multi-tenancy depth locked to Enterprise or add-on; smaller brand than Knock or Courier.</p>
+<p><strong>Pricing:</strong> Free tier includes 10,000 notifications/month; Essentials $100/mo billed annually for 50,000; Business $250/mo billed annually unlocks preferences and objects; Enterprise custom. For more info, visit their <a href="https://www.suprsend.com/pricing">pricing page</a>.</p>
+<h2>Knock</h2>
+<p><a href="https://knock.app">Knock</a> bundles a React preference center component that reads the same tenant, user and channel schema the workflow engine uses. Multi-tenancy is built in on every plan, including Free; per-customer branding and preferences are available on the Enterprise plan. The component supports per-user overrides, digest schedules and a "guide" in-app feed for onboarding. Rate limits start at 1 request/second on the Developer tier and scale to 1,000 req/s on Enterprise. For more info, visit their <a href="https://knock.app/pricing">pricing page</a>.</p>
+<p><strong>Pros:</strong> multi-tenancy and branding on Free plan; unified schema across workflows and preferences; generous free tier (10,000 messages).</p>
+<p><strong>Cons:</strong> theming requires more developer work than SuprSend or Courier; no hosted no-code theme editor; guide active users and AI credits are metered add-ons.</p>
+<p><strong>Pricing:</strong> Free up to 10,000 messages; Starter $250/mo for 50,000 messages then $0.005 each; Enterprise custom. For more info, visit their <a href="https://knock.app/pricing">pricing page</a>.</p>
+<h2>Courier</h2>
+<p><a href="https://courier.com">Courier</a>'s embeddable preference center is a React package with a headless mode. AI translations for preference copy cost 2.5 credits per locale. Device previews for testing the rendered centre are a separate monthly add-on starting at $20 for 100 previews. For more info, visit their <a href="https://www.courier.com/docs/workspaces/billing">pricing page</a>.</p>
+<p><strong>Pros:</strong> end-user editable preference centre; pay-as-you-go pricing scales from zero; AI translations and device previews built in.</p>
+<p><strong>Cons:</strong> multi-tenancy branding and per-tenant defaults are Enterprise only; Business plan requires a credit card on file; device previews and AI credits billed separately.</p>
+<p><strong>Pricing:</strong> Developer free for 10,000 sends/month; Business $0.005 per send; Enterprise custom volume pricing below $0.005. For more info, visit their <a href="https://www.courier.com/docs/workspaces/billing">pricing page</a>.</p>
+<h2>Novu</h2>
+<p><a href="https://novu.co">Novu</a>'s preference center is a set of headless React components you compose yourself. Because the core is open source (~40k GitHub stars), you can fork, extend or self-host the entire stack. The Free cloud plan includes 10,000 workflow runs/month, up to 5 workflows, 2 environments and 24-hour activity feed retention. Pro ($30/mo) raises runs to 30,000+, adds 7-day retention and removes Novu branding. Team ($250/mo) unlocks 10 environments, 90-day retention, RBAC and 600 RPS trigger limits. Self-hosting is an Enterprise option. For more info, visit their <a href="https://www.novu.co/pricing">pricing page</a>.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-11-30-rzurimk5/section-5.jpg" alt="An emerald and gold phone outline being built from separate tiles, with toggle, bell, envelope, chat and gear tiles moving along arrows into the screen." /></p>
+<p><strong>Pros:</strong> fully open source; self-hostable on any Kubernetes cluster; headless components give total UI control; low entry price on Pro.</p>
+<p><strong>Cons:</strong> no hosted no-code theme editor; multi-tenancy support is limited compared to SuprSend or Knock; workflow, step and environment limits are plan-gated.</p>
+<p><strong>Pricing:</strong> Free 10,000 workflow runs/month; Pro from $30/mo; Team from $250/mo; Enterprise custom. For more info, visit their <a href="https://www.novu.co/pricing">pricing page</a>.</p>
+<h2>Side by side</h2>
+<ul>
+<li><p><strong>SuprSend</strong>: Best for: Per-tenant theming and quiet hours without code; Starting price: Free tier; Business $250/mo billed annually for preferences</p></li>
+<li><p><strong>Knock</strong>: Best for: Built-in multi-tenancy on every plan; Starting price: Free tier; Starter $250/mo</p></li>
+<li><p><strong>Courier</strong>: Best for: End-user editable preference centre; Starting price: Free tier; Business $0.005 per send</p></li>
+<li><p><strong>Novu</strong>: Best for: Open-source control and self-hosting; Starting price: Free tier; Pro from $30/mo</p></li>
+<li><p><strong>Single-tenant SaaS, fastest theming:</strong> SuprSend or Courier.</p></li>
+<li><p><strong>Multi-tenant B2B with inheritance:</strong> Knock on Free, SuprSend on Enterprise/add-on. Knock's tenant object model is purpose-built for this.</p></li>
+<li><p><strong>Open-source stack or strict data residency:</strong> Novu. Fork the repo, run it on your cluster, own every pixel.</p></li>
+</ul>
+<p>The main trade-off is whether you buy a polished no-code theme editor (SuprSend, Courier) or invest developer time in a headless component you fully control (Knock, Novu). Multi-tenancy depth tips the scale toward Knock if you need it today on a low budget, or SuprSend if you can wait for Enterprise.</p>
+</article>
+</body>
+</html>
