@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build vs Buy Software: In-House Notifications or a Platform?</title>
+</head>
+<body>
+<article>
+<h1>Build vs Buy Software: In-House Notifications or a Platform?</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-01-41mhvnya/cover.jpg" alt="A path splits in two: one side holds a half-built notification machine with scaffolding and scattered tools, the other a finished bell box sending notifications straight to a phone." /></p>
+<p>Building an in-house notification service gives you full control but costs months of engineering time and ongoing maintenance. Buying a platform like SuprSend, Courier, Knock, or Novu lets you ship multi-channel workflows in days, though you trade some flexibility for vendor lock-in and recurring cost.</p>
+<p>The stakes are high because notifications sit on the critical path of user activation, retention, and trust. A missed password reset or a duplicated billing alert erodes confidence faster than most feature gaps. Getting the build-versus-buy decision right means matching your team's capacity and product roadmap to the real cost of ownership, which goes well beyond the sticker price. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>Quick picks</h2>
+<p><strong>If you need to ship this quarter and lack a dedicated notifications engineer:</strong> a platform wins.</p>
+<p><strong>If you have a small team, strict data residency, and can invest six months:</strong> in-house is viable.</p>
+<p><strong>If multi-tenancy and per-tenant preferences are core to your product:</strong> SuprSend or Knock lead.</p>
+<p><strong>If you prefer open-source and want to self-host on day one:</strong> Novu is the strongest choice.</p>
+<h2>SuprSend</h2>
+<p><a href="https://www.suprsend.com">SuprSend</a> is a notification infrastructure platform that orchestrates email, SMS, WhatsApp, push, in-app, Slack, and Teams through visual workflows, a preference centre, and a multi-tenant data model with sub-tenant inheritance and per-tenant vendor routing. It fits B2B SaaS teams that need deep tenant isolation, digest and batching logic, and observability without building it themselves.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-01-41mhvnya/section-2.jpg" alt="A central bell hub with stacked layers behind it sends arrows to email, chat, phone push, laptop inbox and team chat tiles, while three chat bubbles merge into one digest card." /></p>
+<p><strong>Pros:</strong> Workflow depth with branching, batching, digest, and smart routing nodes; multi-tenancy up to five levels with inherited branding and vendor overrides; hosted MCP server for AI-assisted workflow authoring and debugging in chat.</p>
+<p><strong>Cons:</strong> Batching, digest, preferences, and objects require the Business plan ($250/mo billed annually); multi-tenancy is Enterprise or a paid add-on; smaller brand and fewer enterprise logos than Knock or Courier.</p>
+<p><strong>Pricing:</strong> Free tier includes 10,000 notifications/month; Essentials $100/mo billed annually for 50,000; Business $250/mo billed annually for 50,000 with batching and preferences; Enterprise custom. For more info, visit their <a href="https://www.suprsend.com/pricing">pricing page</a>.</p>
+<h2>Courier</h2>
+<p><a href="https://courier.com">Courier</a> is a developer-first notification API that bills per send and bundles an embeddable template editor, AI journey nodes, and device previews into a single workflow engine. It suits product teams that want designers to own template changes and engineers to stay in code, with a pay-as-you-go model that scales from zero.</p>
+<p><strong>Pros:</strong> Send-based pricing at $0.005 per send on the Business plan with no monthly minimum; AI journey nodes and translations draw from a shared credit pool; embeddable template editor lets your customers customise notifications inside your app.</p>
+<p><strong>Cons:</strong> device previews are a paid add-on starting at $20/mo; no self-hosted or BYOC option.</p>
+<p><strong>Pricing:</strong> Developer free for 10,000 sends/month; Business $0.005 per send with a credit card on file; Enterprise custom volume pricing below $0.005 per send. For more info, visit their <a href="https://www.courier.com/docs/workspaces/billing">pricing page</a>.</p>
+<h2>Knock</h2>
+<p><a href="https://knock.app">Knock</a> provides a notification engine with built-in multi-tenancy on every plan, a guides product for in-app onboarding, and tiered API rate limits that scale with your contract. It targets mid-market and enterprise teams that need observability integrations, per-customer preferences, and a generous free tier to validate the product.</p>
+<p><strong>Pros:</strong> Built-in multi-tenancy on the free Developer tier; 10,000 messages/month free with unlimited workflows, channels, and team members; native integrations to send analytics to Datadog, New Relic, or any OpenTelemetry destination on Enterprise plans.</p>
+<p><strong>Cons:</strong> First paid plan starts at $250/mo for 50,000 messages; guide active users and AI agent credits are metered separately; no self-hosted deployment option.</p>
+<p><strong>Pricing:</strong> Developer free for 10,000 messages/month; Starter $250/mo for 50,000 messages then $0.005 each; Enterprise custom with volume discounts. For more info, visit their <a href="https://knock.app/pricing">pricing page</a>.</p>
+<h2>Novu</h2>
+<p><a href="https://novu.co">Novu</a> is an open-source notification infrastructure with a managed cloud tier, code-first workflows, and plan-gated limits on workflows, steps, environments, and throttle windows. It appeals to engineers who want to self-host on day one, inspect the core, and pay only when they exceed generous free-tier quotas.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-01-41mhvnya/section-5.jpg" alt="An open see-through box with gears and a bell inside, connected to a small server, sends notification bubbles along a conveyor to a phone." /></p>
+<p><strong>Pros:</strong> Open-source core (~40k GitHub stars) with self-hosted deployment on the Enterprise plan; Free tier includes 10,000 workflow runs/month, 20 workflows, and 2 environments; throttle, delay, and digest windows expand with each paid tier.</p>
+<p><strong>Cons:</strong> Workflow and step limits are hard-capped per plan (20 workflows on Free and Pro); inbox feed retention capped at 30 days on Free, 90 days on Pro and Team.</p>
+<p><strong>Pricing:</strong> Free for 10,000 workflow runs/month; Pro from $30/mo for 30,000+ runs; Team from $250/mo for 250,000+ runs; Enterprise custom with self-hosting. For more info, visit their <a href="https://www.novu.co/pricing">pricing page</a>.</p>
+<h2>In-house notification service</h2>
+<p>Building your own service means owning token lifecycle for FCM and APNs, implementing exponential backoff and idempotency keys for provider retries, writing batching and digest logic, maintaining a preference centre with per-channel opt-outs, and handling compliance (GDPR consent records, TCPA for SMS, DMARC alignment for email). You also build the observability stack: delivery logs, click tracking, blocked-send reasons, and alerting. The upside is zero vendor lock-in, full data residency control, and the ability to tailor every edge case to your product. The downside is six to twelve months of focused engineering before you reach parity with a platform's day-one feature set, plus ongoing maintenance as provider APIs and OS permission models change.</p>
+<h2>Side by side</h2>
+<ul>
+<li><strong>SuprSend</strong>: Best for: Deep multi-tenancy, batching, AI-assisted authoring; Starting price: Free (10k/mo); Essentials $100/mo</li>
+<li><strong>Courier</strong>: Best for: Pay-per-send, embeddable editor, AI nodes; Starting price: Free (10k/mo); Business $0.005/send</li>
+<li><strong>Knock</strong>: Best for: Built-in multi-tenancy on free tier, guides, observability integrations on Enterprise; Starting price: Free (10k/mo); Starter $250/mo</li>
+<li><strong>Novu</strong>: Best for: Open-source core, self-hosting, code-first workflows; Starting price: Free (10k/mo); Pro $30/mo</li>
+<li><strong>In-house</strong>: Best for: Total control, unique compliance, no recurring cost; Starting price: Engineering salary + infrastructure</li>
+</ul>
+<p>The main trade-off is time-to-value versus long-term flexibility: platforms compress months of infrastructure work into days, but you accept their opinionated data model and pricing cadence.</p>
+</article>
+</body>
+</html>
