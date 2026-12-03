@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langfuse, LangSmith or Datadog? Picking the Right LLM Observability Tools</title>
+</head>
+<body>
+<article>
+<h1>Langfuse, LangSmith or Datadog? Picking the Right LLM Observability Tools</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/ethan/2026-12-03-s4gv96ir/cover.jpg" alt="A frosted-glass chat bubble with a gear sends a dotted stream that splits into three arrows, leading to a server card with an open padlock, a card with chain links and a magnifying glass, and a large multi-panel dashboard." /></p>
+<p>Langfuse, LangSmith and Datadog each cover LLM observability, but they serve different team sizes and existing stacks. Langfuse leads on open-source flexibility and transparent pricing. LangSmith integrates tightly with LangChain workflows, while Datadog adds LLM tracing to a full observability platform you may already run.</p>
+<p>Choosing the wrong tool locks you into a pricing model that scales poorly or forces a migration when your team grows. The three options here cover open-source control, framework-native evals and platform consolidation. Pick the one that matches how you ship today. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>Quick picks</h2>
+<p><strong>If you need open-source control and predictable costs:</strong> <a href="https://langfuse.com">Langfuse</a>. <strong>If you build with LangChain and want managed evals:</strong> <a href="https://docs.langchain.com/langsmith/observability">LangSmith</a>. <strong>If you already pay for Datadog and want unified dashboards:</strong> <a href="https://www.datadoghq.com/pricing/list">Datadog</a>.</p>
+<h2>Langfuse</h2>
+<p><a href="https://langfuse.com">Langfuse</a> is an open-source LLM observability platform you can self-host or run on their cloud. It targets teams that want full data ownership, OpenTelemetry-native ingestion and usage-based pricing that stays predictable at scale. The Hobby plan includes 50k units per month with 30-day retention and 2 users for free, while the Core plan at $29 per month adds 100k units, 90-day retention and unlimited users. Enterprise tiers unlock 3-year retention, SOC 2 and ISO 27001 reports, and a dedicated support engineer. Self-hosted deployments remove all cloud limits and rate limits.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/ethan/2026-12-03-s4gv96ir/section-2.jpg" alt="An emerald chat bubble with a gold gear sends a row of small trace cards past a magnifying glass into a server stack locked inside a gold-rimmed shield." /></p>
+<p><strong>Pros:</strong> Open-source core with self-hosted option; transparent per-unit pricing that decreases with volume; native OpenTelemetry support.</p>
+<p><strong>Cons:</strong> Cloud free tier limited to 30-day retention and two users; annotation queues limited to one on free tier.</p>
+<p><strong>Pricing:</strong> Free Hobby tier (50k units/mo), Core from $29/mo billed annually, Pro from $199/mo billed annually, Enterprise custom. For more info, visit their <a href="https://langfuse.com/pricing">pricing page</a>.</p>
+<h2>LangSmith</h2>
+<p><a href="https://www.langchain.com/langsmith/observability">LangSmith</a> is the managed observability and evaluation platform from the LangChain team. It targets teams already building with LangChain who want zero-ops tracing, built-in evals and an Agent Server for deploying agents. The Developer plan includes 5k base traces per month with 14-day retention for one seat. The Plus plan adds 10k base traces, unlimited seats, 180-day extended trace retention and one free small serverless Agent Server deployment. Enterprise plans support self-hosted and hybrid deployments with custom SSO, ABAC, RBAC and support SLAs. Pricing uses LangChain Standard Units (LSUs) at $1 per LSU, metered per second for compute, memory and storage.</p>
+<p><strong>Pros:</strong> Native LangChain integration; managed Agent Server and evals; startup discounts available.</p>
+<p><strong>Cons:</strong> Base traces expire after 14 days unless upgraded; LSU metering can be hard to predict; self-hosting only on Enterprise.</p>
+<p><strong>Pricing:</strong> Free Developer tier (5k base traces/mo), Plus pay-as-you-go from $1/LSU, Enterprise custom. For more info, visit their <a href="https://langchain.com/pricing">pricing page</a>.</p>
+<h2>Datadog</h2>
+<p><a href="https://www.datadoghq.com/pricing/list">Datadog</a> adds LLM observability as an add-on to its full-stack monitoring platform. It targets teams that already run Datadog for APM, logs and infrastructure and want LLM traces in the same dashboards. LLM observability features including Agent Observability and Bits AI are part of the platform; Infrastructure Monitoring is priced per host per month with Infrastructure Pro at $15 per host billed annually and Infrastructure Enterprise at $23 per host billed annually. The platform includes Bits AI for investigation, an MCP server for agent tooling and OpenTelemetry ingestion. Rate limits apply at the organization, user and API key level and can be extended on demand.</p>
+<p><strong>Pros:</strong> Unified view with existing APM, logs and infrastructure metrics; Bits AI and MCP server for agent workflows; enterprise-grade SLAs.</p>
+<p><strong>Pricing:</strong> Infrastructure Pro $15/host/mo billed annually, Infrastructure Enterprise $23/host/mo billed annually, LLM observability included in APM. For more info, visit their <a href="https://www.datadoghq.com/pricing/list">pricing page</a>.</p>
+<h2>Side by side</h2>
+<ul>
+<li><p><strong>Langfuse</strong>: Best for: Open-source control, predictable per-unit costs, self-hosting; Starting price: Free tier (50k units/mo); Core $29/mo billed annually</p></li>
+<li><p><strong>LangSmith</strong>: Best for: LangChain-native teams, managed evals and Agent Server; Starting price: Free tier (5k base traces/mo); Plus pay-as-you-go from $1/LSU</p></li>
+<li><p><strong>Datadog</strong>: Best for: Teams already on Datadog APM/logs wanting unified dashboards; Starting price: Infrastructure Pro $15/host/mo billed annually (APM pricing separate)</p></li>
+<li><p><strong>Langfuse</strong> wins when you need to own your data, run on-prem or keep costs linear with usage.</p></li>
+<li><p><strong>LangSmith</strong> wins when your stack is LangChain-first and you want evals and agent hosting without infra work.</p></li>
+<li><p><strong>Datadog</strong> wins when you already use Datadog and want LLM traces alongside APM and log data in one platform.</p></li>
+</ul>
+</article>
+</body>
+</html>
