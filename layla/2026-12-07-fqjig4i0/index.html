@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking an AI UI Generator: v0, Lovable, Bolt or Figma Make</title>
+</head>
+<body>
+<article>
+<h1>Picking an AI UI Generator: v0, Lovable, Bolt or Figma Make</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-fqjig4i0/cover.jpg" alt="A purple felt chat bubble sends four stitched arrows to four different app windows, with one glowing peach arrow marking the chosen path." /></p>
+<p>v0, Lovable, Bolt and Figma Make each turn prompts into production-ready UI code. They differ sharply on how much design control you keep and how clean the export is. The right pick depends on whether you need pixel-perfect design handoff, full-stack scaffolding, or a component library you can drop into an existing repo.</p>
+<p>Choosing the wrong generator wastes credits and forces rewrites when the code doesn't match your design system or stack. This comparison tests the four tools on code quality, design control and export fidelity so you can match the generator to your workflow. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>The question that decides it</h2>
+<p>The single factor that splits these generators is whether you design in Figma first or start from a blank prompt. If your team lives in Figma and needs variants, tokens and handoff to stay in sync, Figma Make keeps design and code coupled. If you prototype from scratch or need a full backend alongside the UI, Lovable and Bolt give you a running app in one session. v0 sits in the middle: it exports clean React components you can drop into any repo, but it doesn't manage data or hosting.</p>
+<h2>v0</h2>
+<p><a href="https://v0.dev">v0</a> generates React components with Tailwind CSS and ships them straight to Vercel. The output follows modern React patterns with server components, typed props, and accessible markup, so it drops into existing codebases without rewriting. Design control is chat-based: you iterate on layout, color, and responsive changes through prompts. A visual Design Mode is included on all plans, though pixel-perfect adjustments often mean describing them in words. The free tier includes a one-time $5 credit grant and a 7-message daily limit; paid plans add access to stronger models (v0 Pro, v0 Max, v0 Max Fast) with token-based pricing. For more info, visit their <a href="https://v0.dev/pricing">pricing page</a>.</p>
+<p><strong>Pros:</strong> Production-ready React and Tailwind output; native Vercel deploy; strong component patterns.</p>
+<p><strong>Cons:</strong> Visual Design Mode included; design changes require prompt iteration; daily message cap on free tier.</p>
+<p><strong>Pricing:</strong> Free tier with one-time credits; paid plans unlock stronger models with token pricing. For more info, visit their <a href="https://v0.dev/pricing">pricing page</a>.</p>
+<h2>Lovable</h2>
+<p><a href="https://lovable.dev">Lovable</a> scaffolds full-stack apps with Supabase auth, database, and edge functions from a single conversation. The agent writes React, TypeScript, and SQL in parallel, creates routes, sets up RLS, and wires auth flows. Design control is prompt-driven with a shadcn/ui + Tailwind design system you can override via tokens or CSS variables. Export is a GitHub repo with a linked Supabase project unless you eject. The free plan grants 5 build credits daily (up to 30/month) plus 20 Cloud credits; Pro and Business add monthly credit balances, daily build grants, and monthly grants for Cloud, AI features, and connectors. For more info, visit their <a href="https://lovable.dev/pricing">pricing page</a>.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-fqjig4i0/section-3.jpg" alt="Two blue chat bubbles point an arrow at a three-layer stack: an app login screen on top, a yellow padlock in the middle and a database at the bottom." /></p>
+<p><strong>Pros:</strong> Full-stack scaffolding with auth and DB; GitHub export; credit balance rolls over for two months on paid plans.</p>
+<p><strong>Cons:</strong> Design system is opinionated; Supabase coupling unless ejected; credit model can be hard to predict.</p>
+<p><strong>Pricing:</strong> Free daily grants; Pro and Business add monthly credit balances and grants. For more info, visit their <a href="https://lovable.dev/pricing">pricing page</a>.</p>
+<h2>Bolt</h2>
+<p><a href="https://bolt.new">Bolt</a> runs a full Node.js environment in the browser. You can edit any file, install npm packages, run dev servers, and deploy to Netlify from the same tab. It can generate a Vite+React app, add backend routes, install npm packages, and fix TypeScript errors without switching tools. Design control is code-first: you edit files directly and the agent makes changes alongside you. The free plan includes 1 million tokens monthly with a 300,000 daily cap; tokens roll over for two months on paid plans. Pro adds a custom domain and real app capacity; Teams adds a shared workspace, centralized billing, and per-member token allowances. For more info, visit their <a href="https://bolt.new/pricing">pricing page</a>.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-fqjig4i0/section-4.jpg" alt="A big blue browser window holds a folder tree, an editor and a terminal, while package boxes drop in and a coral rocket launches out of the corner." /></p>
+<p><strong>Pros:</strong> In-browser IDE with terminal and file tree; Netlify deploy; full npm access.</p>
+<p><strong>Cons:</strong> Token limits gate heavy iterations; no built-in design system; hosting pauses on limit hit.</p>
+<p><strong>Pricing:</strong> Free tier with monthly token allowance; Pro and Teams add capacity and collaboration. For more info, visit their <a href="https://bolt.new/pricing">pricing page</a>.</p>
+<h2>Figma Make</h2>
+<p><a href="https://figma.com">Figma Make</a> turns frames into React code with the design file as the source of truth. Variants, auto-layout, and tokens stay linked. Prompting inside the Figma canvas updates the code layer without leaving the design tool. Export is a React component (or a full Vite/Next.js project) that references your token values. Publishing requires a Figma Full seat on a paid plan (Professional, Organization, or Enterprise); Starter and non-Full seats have limited AI credits (500/month). AI credits are shared across all Figma AI features: Full seats get 3,000–4,250 credits/month depending on plan, while other seats get 500. For more info, visit their <a href="https://www.figma.com/pricing-faq">pricing page</a>.</p>
+<p><strong>Pros:</strong> Design-to-code sync with variants and tokens; stays inside Figma workflow; token-driven theming.</p>
+<p><strong>Cons:</strong> Requires paid Figma Full seat; prompt quota shared across Figma AI; version history can't be reset.</p>
+<p><strong>Pricing:</strong> Included in Figma paid plans with Full seat; AI credits vary by plan tier. For more info, visit their <a href="https://www.figma.com/pricing-faq">pricing page</a>.</p>
+<h2>Side by side</h2>
+<ul>
+<li><strong>v0</strong>: Best for: React component library for Next.js/Vercel teams; Starting price: Free tier; paid plans from token pricing</li>
+<li><strong>Lovable</strong>: Best for: Full-stack apps with Supabase auth and DB; Starting price: Free daily grants; Pro from monthly credit balance</li>
+<li><strong>Bolt</strong>: Best for: See vendor site; Starting price: Free tier (1M tokens/mo); Pro adds domain</li>
+<li><strong>Figma Make</strong>: Best for: Design-system-driven components from Figma; Starting price: Requires Figma Full seat on paid plan</li>
+</ul>
+<p>Read the table left to right: pick the column that matches your starting point (Figma file vs blank prompt), then check the price gate.</p>
+<p>If your design system lives in Figma, Make keeps code honest; if you start from zero and need a running app today, Lovable or Bolt ships faster; if you just need clean React components for an existing repo, v0 drops them in.</p>
+</article>
+</body>
+</html>
