@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is an In-App Notification Feed and What It Takes to Build One in React</title>
+</head>
+<body>
+<article>
+<h1>What Is an In-App Notification Feed and What It Takes to Build One in React</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-okzgj8cj/cover.jpg" alt="A charcoal smartphone shows a stack of notification cards under a bell, with lime unread dots, while a grey toast bubble beside it shatters into pieces and fades away." /></p>
+<p>An in-app notification feed is a persistent UI component that stores and displays messages inside your product. Users catch up on what they missed without leaving the app. It matters because toast messages disappear and push notifications get ignored, so the feed becomes the single source of truth for account activity, approvals, and mentions.</p>
+<p>A feed keeps every alert accessible, supports read-state sync across tabs, and gives product teams a place to surface actions like "Approve" or "View invoice" without cluttering the main UI. Building it from scratch means handling WebSocket connections, pagination, and cross-device state yourself, which is why most teams reach for a notification infrastructure layer. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<p>When you rely only on transient toasts, users lose context the moment they navigate away. A dedicated feed keeps every alert accessible, supports read-state sync across tabs, and gives product teams a place to surface actions like "Approve" or "View invoice" without cluttering the main UI. Building it from scratch means handling WebSocket connections, pagination, and cross-device state yourself, which is why most teams reach for a notification infrastructure layer.</p>
+<h2>Prerequisites</h2>
+<p>You need a React 18+ project, a <a href="https://www.suprsend.com">SuprSend</a> workspace, and a backend that can call the SuprSend API to create subscribers and trigger workflows. The backend can be any stack (Node, Python, Go) as long as it can make authenticated HTTP requests to SuprSend's REST endpoints. You'll also need a workspace key and a way to map your authenticated users to SuprSend subscriber IDs. SuprSend's <a href="https://docs.suprsend.com">documentation</a> and <a href="https://www.suprsend.com/products/app-inbox">app inbox product page</a> cover the API reference and channel setup.</p>
+<h2>Setting up the SuprSend workspace and in-app channel</h2>
+<p>In the SuprSend dashboard, create a new workflow and add an <strong>In-App</strong> node to the canvas. Enable the <strong>Inbox</strong> channel toggle on that node so the notification lands in the feed rather than just triggering a toast. Publish the workflow and note its slug (for example, <code>new-comment</code>). Then open <strong>Settings → API Keys</strong> and copy your <strong>Workspace Key</strong> (public) and <strong>Secret Key</strong> (server-only). You'll use the Workspace Key on the frontend and the Secret Key on your backend to create subscribers and trigger the workflow.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-okzgj8cj/section-2.jpg" alt="A violet workflow board with an in-app block whose toggle is switched on sends an arrow into a phone notification inbox, with a plain key and a padlocked key lying in front." /></p>
+<h2>Installing the React SDK and provider</h2>
+<p>Install the SuprSend React package from npm:</p>
+<pre>npm install @suprsend/react</pre>
+<p>Wrap your application root with the <code>SuprSendProvider</code> and pass the Workspace Key. The provider establishes the WebSocket connection that powers real-time badge updates and feed synchronization.</p>
+<pre>// main.tsx or _app.tsx<br>import { SuprSendProvider } from '@suprsend/react';<br>​<br>export default function App({ children }) {<br>  return (<br>    &lt;SuprSendProvider workspaceKey="YOUR_WORKSPACE_KEY"&gt;<br>      {children}<br>    &lt;/SuprSendProvider&gt;<br>  );<br>}</pre>
+<p>At this point the provider is live but unauthenticated. The next section connects a real subscriber identity.</p>
+<h2>Rendering the notification bell and feed</h2>
+<p>SuprSend ships two drop-in components: <code>NotificationBell</code> (the badge and dropdown trigger) and <code>Inbox</code> (the full-page feed). Place the bell in your header and the inbox on a dedicated <code>/notifications</code> route or inside a modal.</p>
+<pre>// Header.tsx<br>import { NotificationBell } from '@suprsend/react';<br>​<br>export function Header() {<br>  return (<br>    &lt;header&gt;<br>      &lt;h1&gt;My App&lt;/h1&gt;<br>      &lt;NotificationBell theme="light" position="bottom-end" /&gt;<br>    &lt;/header&gt;<br>  );<br>}</pre>
+<pre>// NotificationsPage.tsx<br>import { Inbox } from '@suprsend/react';<br>​<br>export function NotificationsPage() {<br>  return &lt;Inbox theme="light" tabs={['All', 'Unread', 'Mentions']} /&gt;;<br>}</pre>
+<p>Both components accept a <code>theme</code> prop (<code>light</code>, <code>dark</code>, or <code>system</code>) and CSS variables for deeper customisation (colors, radii, fonts). The bell shows an unread count badge that updates in real time. Open the app in two tabs, trigger a test notification from the dashboard, and you'll see the badge increment in both without a refresh.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/layla/2026-12-07-okzgj8cj/diagram-a2705d5e.png" alt="Real-time badge update via SuprSend WebSocket." /></p>
+<p><em>Figure 1: Real-time badge update via SuprSend WebSocket.</em></p>
+<h2>Handling subscriber identity from your backend</h2>
+<p>The frontend needs a signed JWT that tells SuprSend which subscriber the current browser session represents. On your backend, create or fetch the subscriber, then mint a short-lived token using the SuprSend Secret Key.</p>
+<pre># Python example with the SuprSend SDK<br>​<br>from suprsend import SuprSend<br>​<br>suprsend = SuprSend(workspace_key="WS_KEY", secret_key="SECRET_KEY")<br>​<br>def get_subscriber_token(user_id: str, email: str) -&gt; str:<br>    # Upsert subscriber profile<br>    suprsend.subscriber.upsert(<br>        distinct_id=user_id,<br>        email=email,<br>        # custom properties go here<br>    )<br>    # Generate a JWT valid for 1 hour<br>    return suprsend.subscriber.get_token(distinct_id=user_id, ttl=3600)</pre>
+<p>Expose an endpoint (e.g., <code>GET /api/notifications/token</code>) that returns this token for the logged-in user. On the frontend, call that endpoint after authentication and pass the token to the provider's <code>setSubscriber</code> method.</p>
+<pre>// useSuprSendAuth.ts<br>import { useSuprSend } from '@suprsend/react';<br>import { useEffect } from 'react';<br>​<br>export function useSuprSendAuth() {<br>  const { setSubscriber } = useSuprSend();<br>​<br>  useEffect(() =&gt; {<br>    async function init() {<br>      const res = await fetch('/api/notifications/token');<br>      const { token } = await res.json();<br>      setSubscriber({ token });<br>    }<br>    init();<br>  }, [setSubscriber]);<br>}</pre>
+<p>Call <code>useSuprSendAuth()</code> once near the top of your component tree (inside the provider). The provider will attach the subscriber to the WebSocket session, and the bell will immediately reflect that user's unread count.</p>
+<h2>Testing the end-to-end flow</h2>
+<p>With the subscriber authenticated, trigger the workflow from your backend:</p>
+<pre>suprsend.workflow.trigger(<br>    workflow="new-comment",<br>    recipient_list=[{"distinct_id": "user-123"}],<br>    data={"comment": "Great work!", "author": "Maya", "url": "/project/42#comment-7"}<br>)</pre>
+<p>Open the frontend as <code>user-123</code>. The bell badge should increment within a second. Click the bell to open the dropdown, then navigate to the full inbox page. Mark the notification as read in one tab; the badge clears in the other. That cross-tab read-state sync is handled by the provider's shared WebSocket connection.</p>
+<h2>Gotchas</h2>
+<p><strong>WebSocket reconnection</strong> after network sleep needs the provider's auto-reconnect enabled (it is on by default, but verify you haven't disabled it in <code>SuprSendProvider</code> options). <strong>SSR hydration mismatch</strong> occurs if the bell renders before the subscriber token is ready; gate the <code>NotificationBell</code> behind a <code>subscriberId</code> check or render it only after <code>setSubscriber</code> resolves. <strong>Theme overrides</strong> require CSS variables (e.g., <code>--suprsend-primary-color</code>), not Tailwind classes.</p>
+<p>If you want to evaluate alternatives, Knock offers a React inbox component with a similar provider pattern and strong multi-tenancy primitives on all plans. Novu provides an open-source <code>@novu/react</code> SDK with an <code>Inbox</code> component you can self-host; its <code>NovuProvider</code> and <code>PopoverNotificationCenter</code> work similarly but require more setup steps.</p>
+<p>Next step: add the subscriber token endpoint to your auth flow this week, then drop the <code>NotificationBell</code> into your header and watch the first real-time badge appear.</p>
+</article>
+</body>
+</html>
