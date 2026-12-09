@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Send Email Using Microsoft Graph API Without Getting Throttled or Blocked</title>
+</head>
+<body>
+<article>
+<h1>How to Send Email Using Microsoft Graph API Without Getting Throttled or Blocked</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/charlotte/2026-12-09-9nsvbda3/cover.jpg" alt="A frosted glass app window with a padlock sends five evenly spaced pink envelopes along a lane through an arched gate topped with an hourglass to a phone showing a tidy stack of messages." /></p>
+<p>Microsoft Graph lets your app send mail on behalf of a user or a service account by calling <code>POST /users/{id}/sendMail</code> with an access token. You register the app in Microsoft Entra ID, grant the least-privilege <code>Mail.Send</code> application permission, and handle 429 responses using the <code>Retry-After</code> header.</p>
+<p>Getting this wrong means emails silently vanish, your tenant gets rate-limited, or auditors flag over-scoped permissions; this walk-through shows the minimal setup that keeps delivery reliable. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>The naive version</h2>
+<p>A minimal <code>sendMail</code> call posts a JSON payload to <code>https://graph.microsoft.com/v1.0/users/{id}/sendMail</code> with an Authorization header that carries a token for <code>https://graph.microsoft.com/.default</code>. The request body contains the message object, recipients, and <code>saveToSentItems: true</code>. Graph responds <code>202 Accepted</code> and stores a copy in the sender's Sent Items folder. That response only means the API accepted the request; it does not guarantee the message reached the recipient's mailbox. Teams often treat <code>202</code> as success, leading to unnoticed drops.</p>
+<h2>What goes wrong</h2>
+<p><code>202 Accepted</code> is an acknowledgment, not a delivery receipt. Since 10 November 2026, personal <a href="https://learn.microsoft.com/en-ca/answers/questions/2128782/best-practice-for-adding-ms-graph-permissions-to-a">Outlook</a>.com accounts have shown intermittent loss: Graph returns <code>202</code>, the message appears in Sent Items with Exchange-generated headers, but the recipient never receives it and no non-delivery report arrives. The same payload sometimes succeeds minutes later, so the failure is non-deterministic.</p>
+<p><a href="https://learn.microsoft.com/en-us/graph/throttling#microsoft-teams-service-limits">Throttling</a> compounds the problem. When a tenant or application exceeds Graph's limits, the service returns HTTP 429 with a <code>Retry-After</code> header. Immediate retries consume more quota and prolong the throttle. If your code retries without backing off, you stay in the penalty box and legitimate sends keep failing.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/charlotte/2026-12-09-9nsvbda3/section-2.jpg" alt="Envelopes leave a laptop on a path that breaks off midway, so two fall into the gap while others pile up behind a closed barrier before reaching a phone." /></p>
+<p>Over-scoped permissions create a different risk. Granting <code>Mail.ReadWrite</code> or <code>Mail.Send.Shared</code> when you only need <code>Mail.Send</code> expands the blast radius if the credential leaks. Auditors and tenant admins treat over-scoped permissions as a finding that can block deployments or trigger access reviews.</p>
+<h2>Fix: Register the app with least-privilege permissions</h2>
+<p>Create an app registration in the Microsoft Entra admin center. Choose <strong>Accounts in this organizational directory only</strong> for a line-of-business app. Under <strong>Certificates & secrets</strong>, upload a certificate (<code>.cer</code>, <code>.pem</code>, or <code>.crt</code>) rather than a client secret; certificates are the recommended credential for production. Record the thumbprint for your code.</p>
+<p>Grant <strong><code>Mail.Send</code> as an application permission</strong> (not delegated). No other mail permissions are needed. An administrator must consent to this permission for the tenant. The resulting token will allow the daemon to call <code>POST /users/{id}/sendMail</code> for any mailbox in the directory without user interaction.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/charlotte/2026-12-09-9nsvbda3/section-3.jpg" alt="Six felt doors with icons for mail, folders, chat, settings, calendar and security, where a single key on a ribbon opens only the mail door and the other five stay padlocked." /></p>
+<h2>Fix: Acquire a token with the client credentials flow</h2>
+<p>Use the certificate's private key to request an access token from the Microsoft identity platform token endpoint for the scope <code>https://graph.microsoft.com/.default</code>. Access tokens are valid for roughly one hour; cache the token until it is close to expiry and reuse it across sends. </p>
+<p>Call <code>POST https://graph.microsoft.com/v1.0/users/{user-id}/sendMail</code> with the token in the Authorization header. Use the <code>/users/{id}</code> form, not <code>/me/sendMail</code>, because the daemon has no signed-in user context. Include a generated <code>Message-ID</code> header in the MIME payload so you can correlate the Sent Items copy later.</p>
+<h2>Fix: Handle 429 with Retry-After and exponential backoff</h2>
+<p>When Graph returns HTTP 429, read the <code>Retry-After</code> header (seconds). Wait that long, then retry the same request once. If the retry still returns 429, continue waiting and retrying using the header value each time.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/charlotte/2026-12-09-9nsvbda3/section-5.jpg" alt="Wooden envelope blocks wait on a track with gaps that grow wider further back, lined up before a gate topped with an hourglass, while one envelope has already reached the mailbox." /></p>
+<p>If a 429 response lacks <code>Retry-After</code>, implement <a href="https://en.wikipedia.org/wiki/Exponential_backoff">exponential backoff</a> starting at two seconds with a cap of sixty seconds and jitter. Do not retry other 4xx codes; they indicate a request problem that backing off won't fix. Log every 429 with the <code>request-id</code> and <code>client-request-id</code> headers so you can correlate with tenant-level throttling reports.</p>
+<h2>Fix: Make sends idempotent and observable</h2>
+<p>Generate a unique <code>Message-ID</code> (UUID plus your domain) for every outbound message and include it in the MIME headers. Graph will echo it in the Sent Items copy. Store the <code>request-id</code> and <code>client-request-id</code> from the Graph response alongside your <code>Message-ID</code> in your own log.</p>
+<p>Periodically query the sender's Sent Items folder via Graph and match by <code>Message-ID</code>. Any <code>Message-ID</code> present in your log but missing from Sent Items after a reasonable window (about fifteen minutes) is a candidate drop. Open a support ticket with the <code>request-id</code> values; Microsoft Support can trace the message through the transport pipeline using the <code>Message-ID</code>, not the Graph <code>request-id</code>.</p>
+<ul>
+<li>Register one Entra app per sending service, grant only <code>Mail.Send</code> application permission, and use a certificate credential.</li>
+<li>Handle 429 by respecting <code>Retry-After</code> first, then exponential backoff; never retry immediately.</li>
+<li>Emit your own <code>Message-ID</code>, log Graph's <code>request-id</code>, and reconcile against Sent Items to catch silent drops.</li>
+</ul>
+</article>
+</body>
+</html>
