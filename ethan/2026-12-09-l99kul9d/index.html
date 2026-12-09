@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What It Takes to Get a Server Key From Firebase Cloud Messaging and Migrate to the HTTP v1 API</title>
+</head>
+<body>
+<article>
+<h1>What It Takes to Get a Server Key From Firebase Cloud Messaging and Migrate to the HTTP v1 API</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/ethan/2026-12-09-l99kul9d/cover.jpg" alt="A broken old key on the left gives way to a padlock shield handing out short-lived passes, with a path carrying a fresh pass to a phone showing a new notification." /></p>
+<p>Legacy FCM server keys stopped working in June 2024. You now authenticate with a service account and send messages through the HTTP v1 API. This post walks through the migration and shows how to test it end to end.</p>
+<p>That changes the answer to how to get server key from Firebase Cloud Messaging: there is no single key to copy anymore. The old key was a single string you could paste anywhere. The new flow uses short-lived OAuth tokens that your server must generate and refresh. Getting this wrong means silent delivery failures that only show up in your logs as 401 errors or missing messages on devices. Migrating now prevents broken notifications and keeps your users informed. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<p>Legacy <a href="https://firebase.google.com/pricing">FCM</a> server keys stopped working in June 2024. You now authenticate with a service account and send messages through the HTTP v1 API. This post walks through the migration and shows how to test it end to end.</p>
+<p>The old key was a single string you could paste anywhere. The new flow uses short-lived OAuth tokens that your server must generate and refresh. Getting this wrong means silent delivery failures that only show up in your logs as 401 errors or missing messages on devices. Migrating now prevents broken notifications and keeps your users informed.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/send/v1-api">Firebase</a> project with FCM enabled</li>
+<li>Node.js 18 or newer</li>
+<li>Service account JSON downloaded from the Firebase console</li>
+</ul>
+<h2>Step 1: Enable the FCM v1 API and create a service account</h2>
+<p>In the Firebase console, open Settings &gt; Service accounts, generate a new private key, and save the JSON file securely. This file contains the private key and client email that identify your server to Google's OAuth system. Treat it like a password: never commit it to version control. If you're running on Google Cloud (Cloud Run, Cloud Functions, App Engine, or GKE), you can skip the file and use Application Default Credentials directly.</p>
+<h2>Step 2: Initialize the Admin SDK with Application Default Credentials</h2>
+<p>Set the <code>GOOGLE_APPLICATION_CREDENTIALS</code> environment variable to the path of your service account JSON, then initialize the Admin SDK with <code>credential.applicationDefault()</code>.</p>
+<pre>export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"</pre>
+<pre>const { initializeApp, applicationDefault } = require('firebase-admin/app');<br>const { getMessaging } = require('firebase-admin/messaging');<br>​<br>initializeApp({<br>  credential: applicationDefault(),<br>});<br>​<br>const messaging = getMessaging();</pre>
+<p>On Google Cloud infrastructure, the <code>applicationDefault()</code> call picks up the attached service account automatically, so you don't need the environment variable.</p>
+<h2>Step 3: Build and send a test message to a device token</h2>
+<p>Use <code>messaging.send()</code> with a registration token target and a minimal notification payload, then log the response message ID.</p>
+<pre>async function sendTestMessage(token) {<br>  const message = {<br>    token,<br>    notification: {<br>      title: 'Migration test',<br>      body: 'If you see this, the v1 API works.',<br>    },<br>  };<br>​<br>  try {<br>    const response = await messaging.send(message);<br>    console.log('Successfully sent message:', response);<br>    return response;<br>  } catch (error) {<br>    console.error('Error sending message:', error);<br>    throw error;<br>  }<br>}<br>​<br>// Replace with a real device token from your client app<br>const testToken = 'YOUR_DEVICE_REGISTRATION_TOKEN';<br>sendTestMessage(testToken);</pre>
+<p>The <code>token</code> field targets a single app instance. You can also target topics or conditions if you prefer.</p>
+<h2>Step 4: Verify delivery and handle common errors</h2>
+<p>Open the Firebase console's Messaging tab and check the delivery reports for your test message. Look for these common error codes:</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/ethan/2026-12-09-l99kul9d/section-5.jpg" alt="A server sends notification bubbles through a sorting hub, where most travel along a glowing lane to three phones while four failed bubbles drop into separate trays below." /></p>
+<ul>
+<li><code>INVALID_ARGUMENT</code>: the payload structure is wrong or the token is malformed</li>
+<li><code>UNREGISTERED</code>: the device token is stale (app uninstalled or token rotated); delete it from your database</li>
+<li><code>SENDER_ID_MISMATCH</code>: the token belongs to a different Firebase project</li>
+<li><code>QUOTA_EXCEEDED</code>: you've hit the project's send rate limit</li>
+</ul>
+<p>The access token generated by the Admin SDK expires after one hour and refreshes automatically on the next call. If you're calling the REST API directly, you must handle refresh yourself.</p>
+<h2>Step 5: Add exponential backoff for production reliability</h2>
+<p>Wrap the send call in a retry loop with <a href="https://en.wikipedia.org/wiki/Exponential_backoff">exponential backoff</a> and jitter, respecting the FCM backend's retry guidance. The Admin SDK does not retry automatically on 5xx or 429 responses.</p>
+<pre>async function sendWithRetry(message, maxAttempts = 5) {<br>  let attempt = 0;<br>  const baseDelayMs = 1000;<br>​<br>  while (attempt &lt; maxAttempts) {<br>    try {<br>      return await messaging.send(message);<br>    } catch (error) {<br>      attempt++;<br>      const isRetryable = error.code === 'unavailable' ||<br>                          error.code === 'internal' ||<br>                          error.status === 429 ||<br>                          error.status &gt;= 500;<br>​<br>      if (!isRetryable || attempt &gt;= maxAttempts) {<br>        throw error;<br>      }<br>​<br>      const delay = baseDelayMs * Math.pow(2, attempt - 1) + Math.random() * 1000;<br>      console.log(`Attempt ${attempt} failed, retrying in ${Math.round(delay)}ms...`);<br>      await new Promise(resolve =&gt; setTimeout(resolve, delay));<br>    }<br>  }<br>}</pre>
+<p>This pattern mirrors the exponential backoff strategy recommended for distributed systems.</p>
+<p>The first thing to try this week: pull a real device token from your staging app, run the test script above, and confirm the message appears in the Firebase console delivery report with a "delivered" status. Next, add the retry wrapper to your production send path and monitor the error rate for a few days.</p>
+</article>
+</body>
+</html>
