@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Set Up OTP Delivery With a Fallback SMS Provider Using SuprSend</title>
+</head>
+<body>
+<article>
+<h1>How to Set Up OTP Delivery With a Fallback SMS Provider Using SuprSend</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-11-1g386wll/cover.jpg" alt="A felt server box sends a padlock message along two lanes: the upper lane is snapped at a closed barrier, while the lower backup lane loops around and delivers the padlock bubble to a phone." /></p>
+<p>OTP delivery fails when a single SMS provider has an outage or a carrier blocks a route. Adding a fallback provider behind an orchestration layer keeps verification codes reaching users without rewriting your application code. The most reliable gateway for OTP verification is the one backed by a fallback architecture.</p>
+<p>Which SMS gateway is most reliable for OTP verification? It matters because a missed OTP means a lost sign-up or a locked-out customer, so reliability matters more than cost for authentication traffic. This post shows the concrete steps to configure a primary and backup SMS provider for OTP using SuprSend, with Courier and Knock noted as alternatives. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<p>Reliable OTP delivery protects revenue and user trust because authentication traffic cannot tolerate the delays that marketing messages can absorb. A single-provider outage or carrier block can stop every verification code, so a fallback path is essential infrastructure, not a nice-to-have.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>SuprSend account on the Business plan ($250/mo billed annually) for workflow features like batching and preferences</li>
+<li>Twilio account with a verified 10DLC or short code sender ID</li>
+<li>ACL Sinch account with SMS API credentials and a registered sender ID</li>
+<li>API keys and authentication tokens ready for both providers</li>
+</ul>
+<h2>Step 1: Add both SMS providers in SuprSend integrations</h2>
+<p>In the SuprSend dashboard, open Integrations and add Twilio as your primary SMS provider. Enter your Account SID and Auth Token, then verify the sender ID you registered for <a href="https://www.twilio.com/docs/sms/a2p-10dlc">A2P 10DLC</a> compliance. Repeat the process for ACL Sinch as the backup provider, pasting your API key and secret. SuprSend treats each provider as a distinct entry under the SMS channel, so you can order them explicitly in the <a href="https://www.courier.com/docs/send/routing">routing</a> step.</p>
+<h2>Step 2: Create an OTP template with channel overrides</h2>
+<p>Go to Templates and create a new transactional template named "otp-verification". Add an SMS channel block with a single Handlebars variable: <code>{{code}}</code>. Keep the message under 160 characters to avoid concatenation charges, for example: "Your verification code is {{code}}. It expires in 5 minutes." Set a short TTL in the template metadata so the orchestration layer can expire the send quickly if the primary provider delays.</p>
+<h2>Step 3: Configure smart routing with provider fallback</h2>
+<p>Open Smart Routing and create a strategy called "otp-fallback". Set the routing method to <code>single</code> so SuprSend stops at the first provider that accepts the message. List Twilio first, then ACL Sinch, in the provider order for the SMS channel. Enable provider-level failover on send-time errors (timeouts, 5xx responses, carrier rejections). Save the strategy and attach it to the "otp-verification" template.</p>
+<h2>Step 4: Build the OTP workflow with idempotency key</h2>
+<p>Create a workflow triggered by an event named <code>user.request_otp</code>. Add a Send node that references the "otp-verification" template and the "otp-fallback" routing strategy. Follow it with a Wait node that pauses for a verify callback event (<code>user.verify_otp</code>) with a 10-minute timeout. On the trigger node, enable idempotency keys so retries from your client don't send duplicate codes. Stripe's pattern of passing a client-generated key works here. Publish the workflow to your production workspace.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-11-1g386wll/section-5.jpg" alt="Two identical request cards flow through a funnel into a single padlock message on a phone, followed by an hourglass and a shield with a green checkmark." /></p>
+<h2>Step 5: Test failover by simulating a provider outage</h2>
+<p>In the SuprSend dashboard, disable the Twilio integration temporarily. Trigger the <code>user.request_otp</code> event from your test environment with a known phone number. Check the workflow logs: the Send node should show a provider error for Twilio, then a successful send via ACL Sinch with the same message ID. Re-enable Twilio and run the test again to confirm the primary path works.</p>
+<h2>Gotchas</h2>
+<p><strong>Business plan required.</strong> The workflow nodes used here (Wait, idempotency keys, smart routing with provider ordering) are gated to the Business plan ($250/mo billed annually). Free and Essentials plans lack batching, digest and preference features. Knock's Free tier includes 10,000 messages with built-in multi-tenancy, which may suit smaller teams.</p>
+<p><strong>Provider health isn't visible in the dashboard.</strong> SuprSend logs show send acceptance, not carrier delivery. Pair this with Twilio Verify's conversion-rate monitoring or Vonage's adaptive routing for end-to-end visibility.</p>
+<p><strong>Idempotency keys are per workspace.</strong> If you run staging and production in separate workspaces, generate keys that include the environment prefix to avoid cross-env collisions.</p>
+<h2>Alternatives: Courier and Knock</h2>
+<p>Courier offers a <code>single</code> routing method with provider failover that maps directly to SuprSend's smart routing. You define the provider order per channel in a routing strategy, and Courier stops at the first success. Their migration guide <a href="https://www.courier.com/guides/migrate/from-suprsend">from SuprSend</a> walks through the exact mapping. Knock provides a unified SMS workflow with automatic retries across configured providers. Both are viable if you prefer their pricing or developer experience.</p>
+<ul>
+<li><strong>Recap:</strong> Add Twilio and ACL Sinch as ordered SMS providers in SuprSend, create an OTP template with a short TTL, set a <code>single</code> routing strategy with provider failover, build a workflow with an idempotent trigger and a verify wait node, then test by disabling the primary provider.</li>
+<li><strong>Recap:</strong> Business plan is mandatory for the workflow and routing features used in this setup; Free and Essentials tiers won't work.</li>
+<li><strong>Recap:</strong> Courier and Knock achieve the same outcome with comparable routing and retry logic; evaluate based on plan fit and existing stack.</li>
+</ul>
+</article>
+</body>
+</html>
