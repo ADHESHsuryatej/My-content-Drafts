@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking the Most Effective Feature Flag Platforms for Progressive Delivery</title>
+</head>
+<body>
+<article>
+<h1>Picking the Most Effective Feature Flag Platforms for Progressive Delivery</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-11-8cvc5adm/cover.jpg" alt="A switched-on toggle sends a glowing stream to the first two of five phones, which show a new card, while a chart above shows rising bars." /></p>
+<p>LaunchDarkly, Flagsmith, Statsig, and PostHog each combine feature flags with experimentation and analytics so product teams can roll out changes gradually and measure impact. Unleash is not covered because no official pricing or feature source was found. The right choice depends on whether you prioritize enterprise governance, a generous free tier, unified analytics, or open-source flexibility.</p>
+<p>Progressive delivery lives or dies on how quickly you can move from a flag toggle to a trustworthy experiment result. A platform that makes rollout rules easy but hides the metrics in a separate tool slows down every launch. Conversely, a free tier that caps flag evaluations or team members forces an upgrade before you've validated the workflow. The four platforms below take different bets on where that friction should live. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>What we compared</h2>
+<p>We looked at four criteria that shape day-to-day progressive delivery: rollout controls (targeting, scheduling, approval gates), experiment integration (whether flags become experiments without extra wiring), analytics depth (event volume, retention, segmentation), and pricing model (free-tier limits, overage predictability, seat costs).</p>
+<h2>LaunchDarkly</h2>
+<p><a href="https://launchdarkly.com">LaunchDarkly</a> targets teams that need guarded releases and audit trails from day one. Its approval workflows let you require reviews per environment or tag, and the new Agent Control surface manages AI prompt configs alongside feature flags. The Developer plan is free forever with one project and three environments, unlimited flags and seats, and built-in experimentation. Foundation adds pay-as-you-go usage at $10 per service connection and $8.33 per 1,000 client-side MAU billed yearly, plus unlimited projects and environments. Enterprise brings SCIM, custom roles, required approvals, scheduling, ServiceNow integration, and a named CSM.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-11-8cvc5adm/section-2.jpg" alt="A switched-on toggle feeds a path through a gate with a shield and padlock, then the path splits into three lanes leading to three screens." /></p>
+<p><strong>Pros:</strong> mature governance (approvals, scheduling, audit logs); AI agent configs and MCP server included on all plans; 30+ SDKs across web, mobile, server, and edge.</p>
+<p><strong>Cons:</strong> per-MAU pricing on Foundation can grow fast for high-traffic consumer apps; single project on the free tier limits multi-product teams.</p>
+<p><strong>Pricing:</strong> Free Developer tier; Foundation from $10/service connection + $8.33/1k MAU (billed yearly); Enterprise custom. For more info, visit their <a href="https://launchdarkly.com/pricing?utm_adgroup=1339206887171256&matchtype=p&device=c&position=&_bt=&_bn=o&msclkid=cf78c60ed370185a7945a5d63814a9a4">pricing page</a>.</p>
+<h2>Flagsmith</h2>
+<p><a href="https://flagsmith.com">Flagsmith</a> pitches itself as the self-hostable alternative with a generous cloud free tier. The Free plan includes 50,000 requests per month, 100,000 experiment users, one team member, unlimited flags, environments, identities, and segments. Start-Up ($250/mo billed yearly) raises limits to 1M requests, 500k experiment users, and three team members, adding scheduled flags, 2FA, and third-party integrations. Scale-Up ($300/mo billed yearly) goes to 5M+ requests, 2M+ experiment users, up to 20 team members ($50/member/mo), SAML/SSO, and governance features. Enterprise offers cloud, private cloud, or self-hosted deployments with tailored SLAs. Self-hosted instances can override system limits (1,000 flags/project, 500 segments/project, 20k-byte flag values) via Django admin.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-11-8cvc5adm/section-3.jpg" alt="A panel of nine switches sends arrows to three places: an open cloud, a cloud locked with a padlock, and a server rack." /></p>
+<p><strong>Pros:</strong> unlimited flags on every tier; flexible deployment (cloud, private cloud, on-prem); fair overage policy with 30-day grace on paid plans.</p>
+<p><strong>Cons:</strong> free tier limited to one team member; request-based pricing means high-frequency flag checks cost more; governance features locked to Scale-Up and above.</p>
+<p><strong>Pricing:</strong> Free tier (50k requests/mo); Start-Up $250/mo billed yearly; Scale-Up $300/mo billed yearly; Enterprise custom. For more info, visit their <a href="https://flagsmith.com/pricing">pricing page</a>.</p>
+<h2>Statsig</h2>
+<p><a href="https://statsig.com">Statsig</a> unifies feature flags, experimentation, and analytics in a single pipeline so every flag can become an experiment without extra instrumentation. The Developer tier is free with 2M events/month, unlimited flag checks, 50k session replays, and unlimited seats. Pro ($150/mo) includes 5M events (then $0.05 per 1K), 100k replays, advanced experimentation (CUPED, holdouts, bandits), change reviews, and API controls. Enterprise adds warehouse-native deployment, SSO, RBAC, HIPAA eligibility, and volume discounts. Feature flags remain free and unlimited at every tier; you only pay for analytics events and replays.</p>
+<p><strong>Pros:</strong> unified data model eliminates flag-to-experiment handoff; generous free event volume; no per-seat fees; advanced statistical methods built in.</p>
+<p><strong>Cons:</strong> event-based pricing can surprise teams with high telemetry volume; warehouse-native and SSO require Enterprise; fewer built-in approval workflows than LaunchDarkly.</p>
+<p><strong>Pricing:</strong> Free Developer (2M events/mo); Pro $150/mo; Enterprise custom. For more info, visit their <a href="https://statsig.com/pricing">pricing page</a>.</p>
+<h2>PostHog</h2>
+<p><a href="https://posthog.com">PostHog</a> bundles feature flags, product analytics, session replay, surveys, error tracking, and more into one product with a free tier that covers every module. The Free plan gives you full monthly allowances on all products, unlimited team members, one project, and one-year data retention. You only add a card when you exceed a product's free limit or need SSO, audit logs, custom roles, or project permissions (Platform packages). Volume discounts are available on annual contracts. The platform is open source (MIT) if you want to self-host. Rate limits on materialized endpoints reach 1,200 requests/minute burst and 12,000/hour sustained.</p>
+<p><strong>Pros:</strong> genuinely generous free tier across the whole stack; open-source option; transparent usage-based pricing with billing caps; all modules share the same event stream.</p>
+<p><strong>Cons:</strong> advanced access controls (SSO, RBAC) require paid Platform packages; single project on free tier; self-hosted ops burden is real.</p>
+<p><strong>Pricing:</strong> Free tier with full product access; Platform packages and volume discounts custom. For more info, visit their <a href="https://posthog.com/pricing">pricing page</a>.</p>
+<h2>Side by side</h2>
+<ul>
+<li><strong>LaunchDarkly</strong>: Best for: Enterprise governance, AI agent configs, guarded rollouts; Starting price: Free Developer tier</li>
+<li><strong>Flagsmith</strong>: Best for: Self-hosted flexibility, unlimited flags on free tier; Starting price: Free (50k requests/mo)</li>
+<li><strong>Statsig</strong>: Best for: Unified flags + experiments + analytics, high free event volume; Starting price: Free Developer (2M events/mo)</li>
+<li><strong>PostHog</strong>: Best for: All-in-one product stack, open-source option, generous free tier; Starting price: Free (all products)</li>
+</ul>
+<p>The main trade-off is whether you want the platform to enforce process (LaunchDarkly), give you maximum freedom to run it yourself (Flagsmith), unify your data model so flags and experiments share one pipeline (Statsig), or hand you the whole product analytics suite in one free tier (PostHog).</p>
+</article>
+</body>
+</html>
