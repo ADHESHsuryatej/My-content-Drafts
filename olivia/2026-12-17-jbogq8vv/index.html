@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneSignal Alternatives for Teams That Need Transactional Sends, Preferences and an In-App Inbox</title>
+</head>
+<body>
+<article>
+<h1>OneSignal Alternatives for Teams That Need Transactional Sends, Preferences and an In-App Inbox</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-17-jbogq8vv/cover.jpg" alt="A single lane of push alerts leads to a phone surrounded by three add-ons: a locked envelope, a panel of on/off toggles and a searchable stack of message cards." /></p>
+<p>OneSignal is built for push campaigns. Once you need reliable transactional delivery, per-user preferences and a searchable in-app inbox, it forces workarounds. This post compares six platforms that cover those gaps so you can pick the one that matches your stack and budget.</p>
+<p>The gap matters because transactional messages (password resets, order confirmations, security alerts) can't sit in a marketing queue. Users also expect to control what they receive and find past messages in a searchable inbox. When your product grows past OneSignal's campaign model, you either bolt on three separate tools or migrate to a platform that owns all three pieces. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>The question that decides it</h2>
+<p>The single factor (whether you own the inbox UI or need a drop-in component) splits these six tools into two clear groups. If your team can build and maintain the inbox front end, you can pair any workflow engine with a custom component. If you need a tested, accessible inbox that ships in hours, you need a platform that includes one out of the box. That decision narrows the shortlist before you compare pricing or channel coverage.</p>
+<h2>OneSignal</h2>
+<p><a href="https://onesignal.com">OneSignal</a> is a mobile-first engagement platform that started with push and added email, SMS and in-app messaging. It fits teams whose primary channel is push and who can build their own preference centre and inbox UI. The free tier includes up to 1,000 monthly active users for push and in-app, plus 10,000 email sends per month. Transactional email exists via the API, but there is no built-in preference centre or searchable inbox component; you manage opt-outs and message history yourself. Rate limits on the free plan are 150 requests per second per app for message create and cancel endpoints.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-17-jbogq8vv/section-2.jpg" alt="A phone bursting with bell-icon push alerts stands beside two empty dashed outlines where a message inbox and a settings toggle panel should be." /></p>
+<p><strong>Pros:</strong> generous free push tier; visual Journey builder for cross-channel campaigns.</p>
+<p><strong>Cons:</strong> no drop-in inbox or preference centre; transactional sends share rate limits with marketing bursts.</p>
+<p><strong>Pricing:</strong> Free tier available; Growth starts at $19/mo. For more info, visit their <a href="https://onesignal.com/pricing">pricing page</a>.</p>
+<h2>SuprSend</h2>
+<p><a href="https://www.suprsend.com">SuprSend</a> is a notification infrastructure layer that sits above your email, SMS, WhatsApp and push providers. It gives you a workflow engine with built-in transactional nodes, a hosted preference centre and a headless in-app inbox that works with React, Next.js, Flutter and native mobile SDKs. Multi-tenancy with sub-tenants, per-tenant vendors and workspace isolation is available on Enterprise or as a paid add-on. The Free plan includes 10,000 notifications per month across all channels, 30-day log retention and SuprSend-branded inbox. Batching, digests, preferences and objects require the Business plan at $250/mo billed annually.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-17-jbogq8vv/section-3.jpg" alt="A frosted glass control layer sits above email, chat, text and bell delivery blocks and sends messages to a phone showing an inbox and preference toggles." /></p>
+<p><strong>Pros:</strong> single platform for transactional, preferences and inbox; multi-tenant depth; self-hosted and BYOC options.</p>
+<p><strong>Cons:</strong> batching, digests and preferences gated on Business; multi-tenancy on Enterprise or paid add-on; smaller brand than Braze or Customer.io.</p>
+<p><strong>Pricing:</strong> Free tier available; Essentials $100/mo billed annually; Business $250/mo billed annually. For more info, visit their <a href="https://www.suprsend.com/pricing">pricing page</a>.</p>
+<h2>Braze</h2>
+<p><a href="https://braze.com">Braze</a> is an enterprise customer engagement platform with Canvas journey orchestration, Content Cards for in-app messages and a value-based pricing model tied to monthly active users and flexible credits. It covers transactional sends via triggered campaigns and the <code>/messages/send</code> API, which allows 250 requests per minute across all audiences for broadcast calls. In-app experiences use Content Cards and the in-app message SDK; there is no standalone searchable inbox component. Pricing is custom across four editions (Go, Select, Pro, Enterprise) with no public numbers.</p>
+<p><strong>Pros:</strong> deep journey logic and AI personalization; scales to massive MAU; strong security and governance.</p>
+<p><strong>Cons:</strong> custom pricing only; no drop-in inbox; implementation typically needs dedicated resources.</p>
+<p><strong>Pricing:</strong> Custom pricing. For more info, visit their <a href="https://braze.com/pricing">pricing page</a>.</p>
+<h2>Customer.io</h2>
+<p><a href="https://customer.io">Customer.io</a> is a data-driven messaging platform with a visual workflow builder, transactional API and a built-in preference centre. In-app messages render through the SDK, and the platform includes an MCP server for agent-driven workflows on all plans. The Essentials plan includes unlimited push, in-app and webhook sends; custom profile volume and pricing are on the Premium plan. API guidelines suggest 3,000 requests per 3 seconds for the Pipelines and Track APIs, while the App API allows 10 requests per second.</p>
+<p><strong>Pros:</strong> unified data and messaging; preference centre included; MCP server on every plan.</p>
+<p><strong>Cons:</strong> profile-based pricing can climb fast; in-app is message-based, not a persistent searchable inbox.</p>
+<p><strong>Pricing:</strong> Custom pricing on Essentials; Premium and Enterprise by quote. For more info, visit their <a href="https://customer.io/pricing">pricing page</a>.</p>
+<h2>Airship</h2>
+<p><a href="https://airship.com">Airship</a> is a mobile-first experience platform with Journeys automation, Scenes for real-time native in-app experiences and configurable message limits per channel. The Essentials plan covers push, web notifications, Message Center, Preference Center and Journeys with no-code scenes; pricing is custom-quoted. Message limits can be set per project, per channel or for Automation and Sequences combined, suppressing messages when a user hits the cap. There is no standalone headless inbox component; the Message Center is tied to the Airship SDK.</p>
+<p><strong>Pros:</strong> strong mobile UX with Scenes and Stories; built-in preference centre; message limits prevent over-messaging.</p>
+<p><strong>Cons:</strong> custom pricing only; Message Center not portable outside Airship SDK; email and SMS only on Enterprise.</p>
+<p><strong>Pricing:</strong> Custom pricing. For more info, visit their <a href="https://www.airship.com/platform/pricing">pricing page</a>.</p>
+<h2>CleverTap</h2>
+<p><a href="https://clevertap.com">CleverTap</a> is an all-in-one engagement platform with RenderMax delivery technology, real-time behavioural segmentation and CleverAI predictions. The Core plan starts at ₹2,000/month with a 30-day trial and includes 600+ promotional CleverAI tokens, omnichannel engagement and real-time segmentation. In-app messages support rich media and carousel formats; delivery can be staggered by user timezone with options to drop or deliver next day. There is no dedicated headless inbox component; the platform focuses on campaign-level delivery controls.</p>
+<p><strong>Pros:</strong> RenderMax improves delivery on restricted devices; AI-assisted segmentation and send-time optimization; low entry price.</p>
+<p><strong>Cons:</strong> no portable inbox component; advanced AI agents and decisioning are add-ons on higher tiers; pricing in INR may need conversion.</p>
+<p><strong>Pricing:</strong> Core ₹2,000/mo; Pro and Ultimate by demo. For more info, visit their <a href="https://clevertap.com/pricing">pricing page</a>.</p>
+<h2>MoEngage</h2>
+<p><a href="https://moengage.com">MoEngage</a> is an agentic customer engagement platform with Merlin AI agents, 16+ channels and warehouse-native segmentation across six data centres. Pricing is custom on request; the platform emphasizes MAU-based scaling and AI-assisted migration from other tools. In-app messaging includes Content Cards and on-site messaging; subscription preferences are managed via API with per-workspace rate limits and payload caps. No standalone headless inbox is documented; the platform leans toward campaign orchestration over a persistent inbox UI.</p>
+<p><strong>Pros:</strong> native AI agents for copy, creative and code; warehouse-native data model; 99.99% uptime SLA.</p>
+<p><strong>Cons:</strong> custom pricing only; no drop-in inbox; AI agent features gated on higher tiers.</p>
+<p><strong>Pricing:</strong> Custom pricing. For more info, visit their <a href="https://moengage.com/pricing">pricing page</a>.</p>
+<ul>
+<li><p><strong>OneSignal</strong>: Best for: Push-first teams building their own inbox; Starting price: Free tier; Growth $19/mo</p></li>
+<li><p><strong>SuprSend</strong>: Best for: Teams wanting transactional, preferences and inbox in one platform; Starting price: Free tier; Essentials $100/mo</p></li>
+<li><p><strong>Braze</strong>: Best for: Enterprise cross-channel journeys at scale; Starting price: Custom</p></li>
+<li><p><strong>Customer.io</strong>: Best for: Data-driven workflows with visual preference centre; Starting price: Custom</p></li>
+<li><p><strong>Airship</strong>: Best for: Mobile-first experiences with Scenes and message limits; Starting price: Custom</p></li>
+<li><p><strong>CleverTap</strong>: Best for: Emerging-market apps needing delivery guarantees; Starting price: ₹2,000/mo (Core)</p></li>
+<li><p>If you need a drop-in inbox and preference centre today, SuprSend ships both out of the box; Customer.io includes a preference centre but not a persistent inbox.</p></li>
+<li><p>If you can build the inbox UI, pair OneSignal or Airship with a custom component and own the experience.</p></li>
+<li><p>If you operate at enterprise scale with custom pricing, Braze and MoEngage add AI orchestration on top.</p></li>
+</ul>
+</article>
+</body>
+</html>
