@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do You Structure Transactional Email Templates So They Stay Easy to Change?</title>
+</head>
+<body>
+<article>
+<h1>How Do You Structure Transactional Email Templates So They Stay Easy to Change?</h1>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-17-8ygcvtw6/cover.jpg" alt="A green embossed master email layout with a gear on its header sends three gold arrows to three matching email cards showing a padlock, a receipt bag and a bell." /></p>
+<p>Transactional email templates stay easy to change when you separate shared layout from per-template content, use variables with safe fallbacks, and validate every variant with test data. This structure lets you update branding or logic in one place without touching dozens of files.</p>
+<p>When a password reset, receipt, or alert email breaks in production, the cause is usually a hardcoded string or a missing fallback that no one caught. A component-based approach with previewable test data prevents those failures before they ship. (Written with AI assistance and AI images, then fact-checked and edited by me.)</p>
+<h2>Step 1: Define the shared layout with slots for header, footer, and content</h2>
+<p>Start with one layout file that wraps every transactional email. The layout owns the outer HTML structure, the <code>&lt;head&gt;</code> with meta tags, and the inline CSS reset that keeps <a href="https://firebase.google.com/docs/cloud-messaging">Gmail</a> and Outlook from mangling your design. Inside the body, define three slots: a header partial, a content block that each template fills, and a footer partial. In <a href="https://docs.sendgrid.com/for-developers/sending-email/using-handlebars">Handlebars</a> this looks like <code>{{&gt; header}}</code>, <code>{{{body}}}</code>, <code>{{&gt; footer}}</code>. The layout never contains message-specific copy; it only provides the chrome that stays identical across password resets, receipts, and alerts.</p>
+<h2>Step 2: Extract reusable partials for buttons, legal text, and brand styles</h2>
+<p>Move every repeated UI element into its own partial file. Partials for buttons, legal text, unsubscribe links, and the fine-print address block keep markup DRY. Brand tokens (color hex values, font stack, spacing scale) can live in a shared configuration that partials reference. When the design system changes a shade of blue, you edit the token file and every template inherits the update automatically <a href="https://www.nngroup.com/articles/design-systems-101?lm=design-system-enforcer&pt=article">propagate everywhere the token is used</a>.</p>
+<h2>Step 3: Write each transactional template as a thin composition of partials</h2>
+<p>A password reset template now consists of a few lines: it extends the shared layout, injects a headline, a short paragraph, the button partial with the reset link, and closes with the legal partial. A receipt template follows the same pattern but loops over a <code>lineItems</code> array inside the content slot, rendering a row partial for each entry. Because the template contains no structural HTML, a product manager can read it and understand the message flow without parsing table markup.</p>
+<p><img src="https://adheshsuryatej.github.io/My-content-Drafts/olivia/2026-12-17-8ygcvtw6/section-3.jpg" alt="Felt header, text, key button and shield footer blocks slide into an email card, beside a second email card built from three repeated receipt row blocks." /></p>
+<h2>Step 4: Add Handlebars variables with default fallbacks for every dynamic field</h2>
+<p>Every dynamic value uses a fallback helper: <code>{{first_name | default}}</code> renders "Valued Customer" when the field is missing. For nested objects, chain the accessors: <code>{{user.profile.company.name}}</code>. Conditional blocks handle optional sections, wrap a promotional banner in <code>{{#if showPromo}}... {{/if}}</code> so the layout stays clean when the flag is false. For complex fallbacks with helpers, use conditionals instead of the pipe syntax.</p>
+<h2>Step 5: Create JSON test data files that cover empty, typical, and edge cases</h2>
+<p>For each template, maintain JSON fixtures covering empty, typical, and edge cases: <code>empty.json</code> with every optional field omitted, <code>typical.json</code> with realistic values, and <code>edge.json</code> with long strings, special characters, and missing nested objects. The receipt edge case includes a 200-character product name and a line item with a null price. These fixtures feed your preview script and CI pipeline so you see exactly how the email renders when data is imperfect.</p>
+<h2>Step 6: Render and preview every variant in a local script or CI step before deploy</h2>
+<p>Write a small Node script that loads the layout, partials, a template, and each JSON fixture, then uses the Handlebars compiler to output HTML files. Open the generated files in a browser or pipe them to a headless checker that flags missing images, oversized inline CSS, or unescaped characters. Add the script to your CI pipeline so a pull request fails if any variant produces invalid markup. <a href="https://docs.sendgrid.com/">SendGrid</a>'s dynamic template editor offers a similar preview with test data, but a local script keeps the validation in your repository and works offline.</p>
+<p>The maintainable template system is the one you can change in five minutes without fear.</p>
+</article>
+</body>
+</html>
